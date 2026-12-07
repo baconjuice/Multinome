@@ -16,7 +16,7 @@ set(MN_CORE
     Source/core/Sequencer.cpp
     Source/core/GridFrame.cpp)
 
-set(MN_DEFS JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+set(MN_DEFS JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_JACK=0)
 
 # ---------------------------------------------------------------------------
 # Tests (plain checks, no framework)

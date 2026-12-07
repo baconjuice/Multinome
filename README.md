@@ -83,9 +83,38 @@ cmake --build build -j8
 build/mn_tests_artefacts/Release/mn_tests
 ```
 
-The app is `build/Multinome_artefacts/Release/Multinome.app` on macOS. JUCE also
-builds it on Windows and Linux (including Raspberry Pi); only macOS has been
-tested so far.
+The app is `build/Multinome_artefacts/Release/Multinome.app` on macOS.
+
+### Raspberry Pi and Linux
+
+Multinome builds on Linux too, including a Raspberry Pi (Pi 4 or 5, 64-bit
+Raspberry Pi OS with the desktop). This hasn't been tried on a Pi yet. On the Pi:
+
+```bash
+git clone --recursive https://github.com/baconjuice/Multinome.git
+cd Multinome
+./Tools/build-linux.sh install
+```
+
+The script installs the build packages (it asks for your password), builds the
+app, runs the tests and adds Multinome to the desktop menu. The first build takes
+roughly 15-30 minutes on a Pi 4. The app ends up in
+`build/Multinome_artefacts/Release/Multinome`.
+
+You also need serialosc, which on Linux is built from source: see
+[monome's serialosc setup](https://monome.org/docs/serialosc/setup/).
+
+The clock is tightest with real-time priority, which Linux only gives to users
+allowed to have it. Optional, once:
+
+```bash
+echo '@audio - rtprio 95' | sudo tee /etc/security/limits.d/99-multinome.conf
+sudo usermod -aG audio "$USER"
+```
+
+Then log out and back in. Without it, Multinome runs its clock at normal high
+priority. On Linux the virtual **Multinome** MIDI port is an ALSA port that other
+apps can connect to.
 
 Diagnostics (run from Terminal; the binary is in `Multinome.app/Contents/MacOS/`):
 - `Multinome --grids` lists the grids serialosc reports. Don't run it while

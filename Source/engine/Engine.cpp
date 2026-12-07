@@ -7,7 +7,10 @@ static double nowMs() { return juce::Time::getMillisecondCounterHiRes(); }
 Engine::Engine() : juce::Thread ("Multinome clock")
 {
     session = Session::makeDefault();
-    startRealtimeThread (juce::Thread::RealtimeOptions{}.withPriority (10));
+    // Real-time priority keeps the clock tight. Linux only allows it to users
+    // with an rtprio limit (see the README), so fall back to high priority.
+    if (! startRealtimeThread (juce::Thread::RealtimeOptions{}.withPriority (10)))
+        startThread (juce::Thread::Priority::highest);
 }
 
 Engine::~Engine()
