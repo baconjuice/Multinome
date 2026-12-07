@@ -35,6 +35,19 @@ press map).
 
 On macOS and Linux the app has its own virtual MIDI port called **Multinome**.
 
+## Download
+
+Get the latest build from [Releases](https://github.com/baconjuice/Multinome/releases): one zip for macOS 11 or
+later, Apple Silicon and Intel. Copy `Multinome.app` to `/Applications`. Multinome needs
+[serialosc](https://monome.org/docs/serialosc/setup/) installed and running.
+
+The build is free and not notarized by Apple, so macOS blocks it the first time. Clear the download flag once
+in Terminal (or right-click the app and choose **Open**):
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Multinome.app
+```
+
 ## Grids
 
 Multinome talks to [serialosc](https://monome.org/docs/serialosc/setup/), which
