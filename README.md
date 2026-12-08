@@ -88,7 +88,8 @@ The app is `build/Multinome_artefacts/Release/Multinome.app` on macOS.
 ### Raspberry Pi and Linux
 
 Multinome builds on Linux too, including a Raspberry Pi (Pi 4 or 5, 64-bit
-Raspberry Pi OS with the desktop). This hasn't been tried on a Pi yet. On the Pi:
+Raspberry Pi OS with the desktop). It has been tested on a Pi 5 with three
+grids: playback, MIDI out and clock timing all work. On the Pi:
 
 ```bash
 git clone --recursive https://github.com/baconjuice/Multinome.git
@@ -101,8 +102,29 @@ app, runs the tests and adds Multinome to the desktop menu. The first build take
 roughly 15-30 minutes on a Pi 4. The app ends up in
 `build/Multinome_artefacts/Release/Multinome`.
 
-You also need serialosc, which on Linux is built from source: see
-[monome's serialosc setup](https://monome.org/docs/serialosc/setup/).
+You also need serialosc, which on Linux is built from source (see
+[monome's serialosc setup](https://monome.org/docs/serialosc/setup/)). On a Pi 5
+this worked:
+
+```bash
+sudo apt-get install -y git liblo-dev libudev-dev libavahi-compat-libdnssd-dev libuv1-dev libncurses-dev
+
+git clone https://github.com/monome/libmonome.git
+cd libmonome && ./waf configure && ./waf && sudo ./waf install && cd ..
+
+git clone https://github.com/monome/serialosc.git
+cd serialosc && git submodule update --init --recursive
+./waf configure && ./waf && sudo ./waf install && cd ..
+
+sudo ldconfig
+serialoscd
+```
+
+Two things that trip it up:
+- libmonome fails on `test_arc` with `curses.h: No such file or directory`
+  without `libncurses-dev`.
+- Older guides pass `--enable-system-libuv` to serialosc's configure. The current
+  serialosc has no such option and builds its bundled libuv instead.
 
 The clock is tightest with real-time priority, which Linux only gives to users
 allowed to have it. Optional, once:
